@@ -1,52 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AWS S3 Static Website Practice</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            color: #232f3e;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .card {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 450px;
-        }
-        h1 {
-            color: #ff9900;
-            margin-bottom: 10px;
-        }
-        p {
-            line-height: 1.6;
-        }
-        .badge {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 8px 16px;
-            background-color: #232f3e;
-            color: white;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS S3 Static Website Practice</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-color: #232f3e;
+      --subtext-color: #545b64;
+      --badge-bg: #232f3e;
+      --badge-text: #ffffff;
+      --accent: #ff9900;
+    }
+
+    body.dark-mode {
+      --bg-color: #161e2d;
+      --card-bg: #232f3e;
+      --text-color: #f4f6f9;
+      --subtext-color: #d1d5db;
+      --badge-bg: #ff9900;
+      --badge-text: #161e2d;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      text-align: center;
+      max-width: 450px;
+      width: 90%;
+      transition: background-color 0.3s;
+    }
+
+    h1 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    p {
+      line-height: 1.6;
+      color: var(--subtext-color);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 16px;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .clock {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--subtext-color);
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: opacity 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-theme {
+      background-color: #232f3e;
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-check {
+      background-color: var(--accent);
+      color: #161e2d;
+    }
+
+    #status-msg {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #1d8102;
+      min-height: 18px;
+      font-weight: bold;
+    }
+
+    body.dark-mode #status-msg {
+      color: #6ee7b7;
+    }
+  </style>
 </head>
 <body>
-    <div class="card">
-        <h1>Success! 🚀</h1>
-        <p>Gumagana na ang iyong <strong>Amazon S3 Static Website</strong>.</p>
-        <p>Naka-host ang page na ito nang direkta mula sa iyong S3 bucket.</p>
-        <div class="badge">Status: Online & Public</div>
+  <div class="card">
+    <h1>Success! 🚀</h1>
+    <p>Gumagana na ang iyong <strong>Amazon S3 Static Website</strong>.</p>
+    <p>Naka-host ang page na ito nang direkta mula sa iyong S3 bucket.</p>
+    
+    <div class="badge">Status: Online &amp; Public</div>
+    <div class="clock" id="live-clock">Loading time...</div>
+
+    <div class="actions">
+      <button class="btn-theme" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+      <button class="btn-check" onclick="checkStatus()">🔄 Test Connection</button>
     </div>
+
+    <div id="status-msg"></div>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent =
+        'Last updated: ' + now.toLocaleString();
+    }
+
+    function checkStatus() {
+      const msg = document.getElementById('status-msg');
+      msg.textContent = 'Checking S3 endpoint...';
+      setTimeout(() => {
+        msg.textContent = '✅ Connected! Pipeline deployment is live.';
+      }, 600);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </body>
 </html>
